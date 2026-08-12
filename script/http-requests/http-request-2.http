@@ -1,0 +1,61 @@
+###
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+    "tenantId": "247182",
+    "username": "TEST10001USERA",
+    "password": "123456",
+    "rememberMe": false,
+    "clientId": "e5cd7e4891bf95d1d19206ce24a7b32e",
+    "grantType": "password"
+}
+
+> {% client.global.set("auth_token_a", response.body.data.access_token); %}
+
+###
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+    "tenantId": "835415",
+    "username": "TESTB10001USERA",
+    "password": "123456",
+    "rememberMe": false,
+    "clientId": "e5cd7e4891bf95d1d19206ce24a7b32e",
+    "grantType": "password"
+}
+
+> {% client.global.set("auth_token_b", response.body.data.access_token); %}
+
+### 获取用户的消息
+GET http://localhost:8080/system/user/list?pageNum=1&pageSize=10
+Authorization: Bearer {{auth_token_a}}
+Clientid: e5cd7e4891bf95d1d19206ce24a7b32e
+
+### 获取用户列表数据
+GET http://localhost:8080/system/user/list?pageNum=1&pageSize=10
+Authorization: Bearer {{auth_token_b}}
+Clientid: e5cd7e4891bf95d1d19206ce24a7b32e
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

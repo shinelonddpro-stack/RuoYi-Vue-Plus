@@ -1,0 +1,51 @@
+###
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+    "tenantId": "000000",
+    "username": "admin",
+    "password": "liu2024",
+    "rememberMe": false,
+    "clientId": "e5cd7e4891bf95d1d19206ce24a7b32e",
+    "grantType": "password"
+}
+
+> {% client.global.set("auth_token", response.body.data.access_token); %}
+
+<> 2026-08-05T141201.200.json
+
+
+### 获取用户的消息
+GET http://localhost:8080/system/user/getInfo
+Authorization: Bearer {{auth_token}}
+Clientid: e5cd7e4891bf95d1d19206ce24a7b32e
+
+
+
+### 获取用户列表数据
+GET http://localhost:8080/system/user/list
+Authorization: Bearer {{auth_token}}
+Clientid: e5cd7e4891bf95d1d19206ce24a7b32e
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
